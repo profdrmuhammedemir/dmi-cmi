@@ -90,6 +90,77 @@ label{display:block;color:#c4cee2;font-size:.9rem;margin:14px 0 7px}input{width:
     grid-template-columns: 1fr;
   }
 }
+/* OYUN TAHTASI */
+#gameBoard {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1 / 1;
+  margin: 30px auto;
+  background: rgba(13, 20, 42, 0.85);
+  border: 1px solid rgba(130, 120, 255, 0.25);
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.game-player {
+  position: absolute;
+  padding: 12px 18px;
+  background: #192747;
+  border: 1px solid #5365a5;
+  border-radius: 14px;
+  color: #fff;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.game-player-1 {
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.game-player-2 {
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.game-player-3 {
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.game-player-4 {
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#bottle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 65px;
+}
+
+#turnStatus {
+  text-align: center;
+  margin: 15px 0;
+}
+
+@media (max-width: 480px) {
+  .game-player {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  #bottle {
+    font-size: 48px;
+  }
+}
 </style>
 </head>
 <body>
@@ -139,6 +210,46 @@ label{display:block;color:#c4cee2;font-size:.9rem;margin:14px 0 7px}input{width:
 
   <button class="primary" id="readyBtn">Hazırım!</button>
   <button class="secondary" id="leaveRoomBtn">Odadan Ayrıl</button>
+</section>
+<section id="gameScreen" class="hero" hidden>
+  <div class="kicker">
+    <span class="dot"></span>
+    Dmi Cmi — Oyun başladı
+  </div>
+
+  <h1>Oyun <span class="gradient">Tahtası</span></h1>
+
+  <p class="sub">
+    Şişeyi çevir ve kimin soru soracağını belirle!
+  </p>
+
+  <div id="gameBoard">
+    <div class="game-player game-player-1" id="gamePlayer1">
+      1. Oyuncu
+    </div>
+
+    <div class="game-player game-player-2" id="gamePlayer2">
+      2. Oyuncu
+    </div>
+
+    <div class="game-player game-player-3" id="gamePlayer3">
+      3. Oyuncu
+    </div>
+
+    <div class="game-player game-player-4" id="gamePlayer4">
+      4. Oyuncu
+    </div>
+
+    <div id="bottle">🍾</div>
+  </div>
+
+  <p id="turnStatus" class="note">
+    Şişeyi çevirmeye hazır!
+  </p>
+
+  <button class="primary" id="spinBtn">
+    Şişeyi Çevir
+  </button>
 </section>
 </main>
 <footer>Prof.Dr.Muhammed Emir MERAL Tarafından Geliştirildi.</footer>
@@ -407,7 +518,10 @@ function watchRoom(roomCode) {
 const count = Object.keys(players).length;
 const allReady =
   [1, 2, 3, 4].every(slot => players[slot]?.ready === true);
-
+if (allReady) {
+  document.getElementById('waitingRoom').hidden = true;
+  document.getElementById('gameScreen').hidden = false;
+}
 const gameStatus = document.getElementById('gameStatus');
 
 if (gameStatus) {
@@ -423,7 +537,13 @@ if (countElement) {
     for (let slot = 1; slot <= 4; slot++) {
       const player = players[slot];
       const element = document.getElementById(`playerSlot${slot}`);
+const gameElement = document.getElementById(`gamePlayer${slot}`);
 
+if (gameElement) {
+  gameElement.textContent = player
+    ? `${slot}. ${player.name}`
+    : `${slot}. Oyuncu`;
+}
       if (!element) continue;
 
       element.textContent = player
