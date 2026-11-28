@@ -131,6 +131,10 @@ label{display:block;color:#c4cee2;font-size:.9rem;margin:14px 0 7px}input{width:
     <div id="playerSlot3">3. Oyuncu — Bekleniyor</div>
     <div id="playerSlot4">4. Oyuncu — Bekleniyor</div>
     <p id="playerCount" class="note">Oyuncu sayısı: 1/4</p>
+
+    <p id="gameStatus" class="note">
+  Dört oyuncunun hazır olması bekleniyor.
+</p>
   </div>
 
   <button class="primary" id="readyBtn">Hazırım!</button>
@@ -196,6 +200,28 @@ function closeModal(){overlay.classList.remove('open')}
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
 document.getElementById('createBtn').onclick=()=>openModal('create');
 document.getElementById('joinBtn').onclick=()=>openModal('join');
+let myReadyState = false;
+
+document.getElementById('readyBtn').onclick = async () => {
+  const button = document.getElementById('readyBtn');
+
+  button.disabled = true;
+
+  try {
+    myReadyState = !myReadyState;
+
+    await window.setPlayerReady(myReadyState);
+
+    button.textContent = myReadyState ? 'Hazır ✓' : 'Hazır';
+    showToast(myReadyState ? 'Hazır oldun!' : 'Hazır durumun kaldırıldı.');
+  } catch (error) {
+    myReadyState = !myReadyState;
+    console.error(error);
+    showToast('Hazır durumu değiştirilemedi: ' + error.message);
+  } finally {
+    button.disabled = false;
+  }
+};
 document.getElementById('closeBtn').onclick=closeModal;
 overlay.addEventListener('click',e=>{if(e.target===overlay)closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
@@ -288,7 +314,8 @@ async function createRoom(playerName) {
       ready: false,
       joinedAt: serverTimestamp()
     });
-
+currentRoomCode = code;
+currentPlayerSlot = 1;
     return code;
   }
 
@@ -330,7 +357,11 @@ async function joinRoom(playerName, roomCode) {
         };
       }, { applyLocally: false });
 
-      if (result.committed) return slot;
+      if (result.committed) {
+  currentRoomCode = roomCode;
+  currentPlayerSlot = slot;
+  return slot;
+}
 
     } catch (error) {
       if (error.code !== "PERMISSION_DENIED") throw error;
@@ -341,7 +372,28 @@ async function joinRoom(playerName, roomCode) {
 }
 
 let stopWatchingRoom = null;
+let currentRoomCode = null;
+let currentPlayerSlot = null;
+async function setPlayerReady(ready) {
+  if (!currentRoomCode || !currentPlayerSlot) {
+    throw new Error("Oyuncu odada bulunamadı.");
+  }
 
+  const playerRef = ref(
+    db,
+    `rooms/${currentRoomCode}/players/${currentPlayerSlot}`
+  );
+
+  const result = await runTransaction(playerRef, (player) => {
+    if (!player) return;
+    player.ready = ready;
+    return player;
+  });
+
+  if (!result.committed) {
+    throw new Error("Hazır durumu kaydedilemedi.");
+  }
+}
 function watchRoom(roomCode) {
   if (stopWatchingRoom) {
     stopWatchingRoom();
@@ -353,6 +405,16 @@ function watchRoom(roomCode) {
   stopWatchingRoom = onValue(playersRef, (snapshot) => {
     const players = snapshot.val() || {};
 const count = Object.keys(players).length;
+const allReady =
+  [1, 2, 3, 4].every(slot => players[slot]?.ready === true);
+
+const gameStatus = document.getElementById('gameStatus');
+
+if (gameStatus) {
+  gameStatus.textContent = allReady
+    ? 'Herkes hazır! Oyun başlıyor...'
+    : 'Dört oyuncunun hazır olması bekleniyor.';
+}
 const countElement = document.getElementById('playerCount');
 
 if (countElement) {
@@ -365,8 +427,8 @@ if (countElement) {
       if (!element) continue;
 
       element.textContent = player
-        ? `${slot}. ${player.name}`
-        : `${slot}. Oyuncu — Bekleniyor`;
+  ? `${slot}. ${player.name}${player.ready ? ' — Hazır ✓' : ' — Bekliyor'}`
+  : `${slot}. Oyuncu — Bekleniyor`;
     }
   }, (error) => {
     console.error("Oda dinleme hatası:", error);
@@ -379,6 +441,7 @@ if (countElement) {
 window.watchRoom = watchRoom;
 window.joinRoom = joinRoom;
 window.createRoom = createRoom;
+window.setPlayerReady = setPlayerReady;
 
 console.log("Dmi Cmi Firebase bağlantısı hazır!");
 
