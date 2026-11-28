@@ -554,7 +554,7 @@ function watchRoom(roomCode) {
     const players = snapshot.val() || {};
 const count = Object.keys(players).length;
 const allReady =
-  [1, 2, 3, 4].every(slot => players[slot]?.ready === true);
+  [1, 2].every(slot => players[slot]?.ready === true);
 if (allReady) {
   document.getElementById('waitingRoom').hidden = true;
   document.getElementById('gameScreen').hidden = false;
@@ -614,7 +614,7 @@ async function spinBottle() {
 
   const result = await runTransaction(spinRef, (game) => {
     if (!game || game.spinning !== true) {
-      const players = [1, 2, 3, 4];
+      const players = [1, 2];
       const selected = players[Math.floor(Math.random() * players.length)];
 
       return {
