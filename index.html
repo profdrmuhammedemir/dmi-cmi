@@ -161,6 +161,18 @@ label{display:block;color:#c4cee2;font-size:.9rem;margin:14px 0 7px}input{width:
     font-size: 48px;
   }
 }
+@keyframes bottleSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(1440deg);
+  }
+}
+
+#bottle.spinning {
+  animation: bottleSpin 2s ease-out;
+}
 </style>
 </head>
 <body>
@@ -329,6 +341,31 @@ document.getElementById('readyBtn').onclick = async () => {
     myReadyState = !myReadyState;
     console.error(error);
     showToast('Hazır durumu değiştirilemedi: ' + error.message);
+  } finally {
+    button.disabled = false;
+  }
+};
+document.getElementById('spinBtn').onclick = async () => {
+  const button = document.getElementById('spinBtn');
+  button.disabled = true;
+
+const bottle = document.getElementById('bottle');
+bottle.classList.remove('spinning');
+void bottle.offsetWidth;
+bottle.classList.add('spinning');
+
+setTimeout(() => {
+  bottle.classList.remove('spinning');
+}, 2000);
+
+  try {
+    const selectedPlayer = await window.spinBottle();
+
+    document.getElementById('turnStatus').textContent =
+      `${selectedPlayer}. oyuncu seçildi!`;
+  } catch (error) {
+    console.error(error);
+    showToast('Şişe çevrilemedi: ' + error.message);
   } finally {
     button.disabled = false;
   }
@@ -554,14 +591,54 @@ if (gameElement) {
     console.error("Oda dinleme hatası:", error);
     showToast("Oyuncu listesi güncellenemedi.");
   });
+const gameRef = ref(db, `rooms/${roomCode}/game`);
 
+onValue(gameRef, (snapshot) => {
+  const game = snapshot.val();
+
+  if (!game || !game.selectedPlayer) return;
+
+  document.getElementById('turnStatus').textContent =
+    `${game.selectedPlayer}. oyuncu seçildi!`;
+});
   return stopWatchingRoom;
 }
+async function spinBottle() {
+  const user = await authReady;
 
+  if (!currentRoomCode || !currentPlayerSlot) {
+    throw new Error("Bir oyun odasında değilsin.");
+  }
+
+  const spinRef = ref(db, `rooms/${currentRoomCode}/game`);
+
+  const result = await runTransaction(spinRef, (game) => {
+    if (!game || game.spinning !== true) {
+      const players = [1, 2, 3, 4];
+      const selected = players[Math.floor(Math.random() * players.length)];
+
+      return {
+        selectedPlayer: selected,
+        spinning: true,
+        spunBy: user.uid,
+        spunAt: Date.now()
+      };
+    }
+
+    return;
+  });
+
+  if (!result.committed) {
+    throw new Error("Şişe zaten çevriliyor.");
+  }
+
+  return result.snapshot.val().selectedPlayer;
+}
 window.watchRoom = watchRoom;
 window.joinRoom = joinRoom;
 window.createRoom = createRoom;
 window.setPlayerReady = setPlayerReady;
+window.spinBottle = spinBottle;
 
 console.log("Dmi Cmi Firebase bağlantısı hazır!");
 
