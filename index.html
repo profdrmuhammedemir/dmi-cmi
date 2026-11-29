@@ -375,7 +375,6 @@ let currentRoomCode = null;
 let currentPlayerSlot = null;
 let stopPlayersListener = null;
 let stopGameListener = null;
-let stopQaListener = null;
 
 function generateRoomCode() {
   return String(Math.floor(100000 + Math.random() * 900000));
@@ -471,23 +470,40 @@ function updateRoleUI(game) {
   const area = document.getElementById('questionArea');
   const askerPanel = document.getElementById('askerPanel');
   const answererPanel = document.getElementById('answererPanel');
-  if (!game || !game.selectedPlayer || !currentPlayerSlot) {
+  const spinButton = document.getElementById('spinBtn');
+
+  if (!game || !game.selectedPlayer) {
     area.hidden = true;
+    spinButton.disabled = false;
     return;
   }
+
   area.hidden = false;
   const isAsker = Number(game.selectedPlayer) === Number(currentPlayerSlot);
-  document.getElementById('questionerStatus').textContent = isAsker
-    ? "Sen soruyu soracaksın. Sorunu yazıp gönder."
-    : `${game.selectedPlayer}. oyuncu soruyu soracak. Sen cevaplayacaksın.`;
-  askerPanel.hidden = !isAsker;
-  answererPanel.hidden = isAsker;
-}
+  const phase = game.phase || 'asking';
+  const isAsking = phase === 'asking';
+  const isAnswering = phase === 'answering';
+  const isComplete = phase === 'complete';
 
+  document.getElementById('questionerStatus').textContent =
+    isComplete
+      ? 'Bu turun soru-cevap bölümü tamamlandı. Yeni tur başlatılabilir.'
+      : isAsker
+        ? (isAsking ? 'Sen soruyu soracaksın. Sorunu yazıp gönder.' : 'Sorun gönderildi. Diğer oyuncunun cevabı bekleniyor.')
+        : (isAnswering ? 'Soru geldi! Şimdi cevabını yazabilirsin.' : 'Diğer oyuncunun sorusu bekleniyor.');
+
+  askerPanel.hidden = !(isAsker && isAsking);
+  answererPanel.hidden = !( !isAsker && isAnswering );
+  spinButton.disabled = !isComplete;
+  spinButton.textContent = isComplete ? 'Yeni Tur İçin Şişeyi Çevir' : 'Soru-Cevap Tamamlansın';
+  document.getElementById('questionDisplay').textContent =
+    game.question || 'Henüz soru gönderilmedi.';
+  document.getElementById('answerDisplay').textContent =
+    game.answer || 'Henüz cevap gönderilmedi.';
+}
 function watchRoom(roomCode) {
   if (stopPlayersListener) stopPlayersListener();
   if (stopGameListener) stopGameListener();
-  if (stopQaListener) stopQaListener();
 
   const playersRef = ref(db, `rooms/${roomCode}/players`);
   stopPlayersListener = onValue(playersRef, snapshot => {
@@ -531,35 +547,36 @@ function watchRoom(roomCode) {
     const game = snapshot.val();
     if (!game || !game.selectedPlayer) {
       document.getElementById('turnStatus').textContent = 'Şişeyi çevirmeye hazır!';
+      document.getElementById('questionDisplay').textContent = 'Henüz soru gönderilmedi.';
+      document.getElementById('answerDisplay').textContent = 'Henüz cevap gönderilmedi.';
       updateRoleUI(null);
       return;
     }
 
+    const phaseText = game.phase === 'complete'
+      ? 'Tur tamamlandı.'
+      : game.phase === 'answering'
+        ? 'Soru gönderildi, cevap bekleniyor.'
+        : 'Soru bekleniyor.';
     document.getElementById('turnStatus').textContent =
-      `${game.selectedPlayer}. oyuncu soruyu soracak. Tur: ${game.round || 1}`;
+      `${game.selectedPlayer}. oyuncu soruyu soracak. Tur: ${game.round} — ${phaseText}`;
 
-    const bottle = document.getElementById('bottle');
-    bottle.classList.remove('spinning');
-    void bottle.offsetWidth;
-    bottle.classList.add('spinning');
-    window.setTimeout(() => bottle.classList.remove('spinning'), 2000);
+    document.getElementById('questionDisplay').textContent =
+      game.question || 'Henüz soru gönderilmedi.';
+    document.getElementById('answerDisplay').textContent =
+      game.answer || 'Henüz cevap gönderilmedi.';
 
+    if (game.phase === 'asking') {
+      const bottle = document.getElementById('bottle');
+      bottle.classList.remove('spinning');
+      void bottle.offsetWidth;
+      bottle.classList.add('spinning');
+      window.setTimeout(() => bottle.classList.remove('spinning'), 2000);
+    }
     updateRoleUI(game);
   }, error => {
     console.error("Oyun durumu dinlenemedi:", error);
     showToast("Oyun durumu alınamadı: " + error.message);
-  });
-
-  const qaRef = ref(db, `rooms/${roomCode}/qa`);
-  stopQaListener = onValue(qaRef, snapshot => {
-    const qa = snapshot.val() || {};
-    document.getElementById('questionDisplay').textContent =
-      qa.question || 'Henüz soru gönderilmedi.';
-    document.getElementById('answerDisplay').textContent =
-      qa.answer || 'Henüz cevap gönderilmedi.';
-  }, error => {
-    console.error("Soru-cevap dinlenemedi:", error);
-    showToast("Soru-cevap güncellenemedi: " + error.message);
   });
 }
 
@@ -569,18 +586,24 @@ async function spinBottle() {
 
   const gameRef = ref(db, `rooms/${currentRoomCode}/game`);
   const result = await runTransaction(gameRef, game => {
+    if (game && game.phase !== 'complete') return;
     const round = Number(game?.round || 0) + 1;
-    const selectedPlayer = Math.random() < 0.5 ? 1 : 2;
+    const selectedPlayer = Math.floor(Math.random() * 2) + 1;
     return {
       selectedPlayer,
       spinning: true,
       spunBy: user.uid,
       spunAt: Date.now(),
-      round
+      round,
+      phase: 'asking',
+      question: null,
+      answer: null
     };
   }, {applyLocally: false});
 
-  if (!result.committed) throw new Error("Şişe çevrilemedi. Tekrar dene.");
+  if (!result.committed) {
+    throw new Error("Önce bu turun sorusu ve cevabı tamamlanmalı.");
+  }
   return result.snapshot.val().selectedPlayer;
 }
 
@@ -590,12 +613,18 @@ async function sendQuestion(question) {
   if (!question) throw new Error("Soru boş olamaz.");
   if (question.length > 500) throw new Error("Soru en fazla 500 karakter olabilir.");
 
-  const gameSnapshot = await get(ref(db, `rooms/${currentRoomCode}/game`));
-  const game = gameSnapshot.val();
-  if (!game || Number(game.selectedPlayer) !== Number(currentPlayerSlot)) {
-    throw new Error("Bu tur soruyu sen soramazsın.");
+  const gameRef = ref(db, `rooms/${currentRoomCode}/game`);
+  const result = await runTransaction(gameRef, game => {
+    if (!game || game.phase !== 'asking' ||
+        Number(game.selectedPlayer) !== Number(currentPlayerSlot)) return;
+    game.question = question;
+    game.phase = 'answering';
+    return game;
+  }, {applyLocally: false});
+
+  if (!result.committed) {
+    throw new Error("Bu turda soru gönderme sıran değil veya soru zaten gönderilmiş.");
   }
-  await set(ref(db, `rooms/${currentRoomCode}/qa/question`), question);
 }
 
 async function sendAnswer(answer) {
@@ -604,12 +633,19 @@ async function sendAnswer(answer) {
   if (!answer) throw new Error("Cevap boş olamaz.");
   if (answer.length > 500) throw new Error("Cevap en fazla 500 karakter olabilir.");
 
-  const gameSnapshot = await get(ref(db, `rooms/${currentRoomCode}/game`));
-  const game = gameSnapshot.val();
-  if (!game || Number(game.selectedPlayer) === Number(currentPlayerSlot)) {
-    throw new Error("Bu tur cevabı sen veremezsin.");
+  const gameRef = ref(db, `rooms/${currentRoomCode}/game`);
+  const result = await runTransaction(gameRef, game => {
+    if (!game || game.phase !== 'answering' ||
+        Number(game.selectedPlayer) === Number(currentPlayerSlot) ||
+        !game.question || game.answer) return;
+    game.answer = answer;
+    game.phase = 'complete';
+    return game;
+  }, {applyLocally: false});
+
+  if (!result.committed) {
+    throw new Error("Önce soru gönderilmeli ve cevap sırası sende olmalı.");
   }
-  await set(ref(db, `rooms/${currentRoomCode}/qa/answer`), answer);
 }
 
 window.watchRoom = watchRoom;
