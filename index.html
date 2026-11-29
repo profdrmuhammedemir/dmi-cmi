@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d1c">
-<title>Dmi Cmi — v0.2</title>
+<title>Dmi Cmi — v1.0</title>
 <style>
 :root{color-scheme:dark;--bg:#080d1c;--panel:#111a30;--panel2:#172440;--line:#273653;--text:#f4f7ff;--muted:#a6b2ca;--purple:#8b5cf6;--blue:#3b82f6}
 *{box-sizing:border-box}
@@ -13,18 +13,17 @@ body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:58px}
 .logo{font-weight:900;font-size:1.35rem;letter-spacing:-.06em}.logo span{color:#a78bfa}
 .pill{border:1px solid #344568;background:#111b33;color:#c8d4ec;border-radius:999px;padding:8px 12px;font-size:.82rem}
-.hero{text-align:center;max-width:720px;margin:0 auto 42px}
+.hero{text-align:center;max-width:760px;margin:0 auto 42px}
 .kicker{display:inline-flex;gap:8px;align-items:center;color:#c4b5fd;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .dot{width:7px;height:7px;border-radius:50%;background:#8b5cf6;box-shadow:0 0 14px #8b5cf6}
 h1{font-size:clamp(2.8rem,8vw,5.4rem);line-height:1;margin:18px 0 16px;letter-spacing:-.075em}
 h1 .gradient{background:linear-gradient(100deg,#a78bfa,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{margin:0 0 12px}
-.sub{color:var(--muted);font-size:1.06rem;line-height:1.65;margin:0 auto;max-width:570px}
+h2{margin:0 0 12px}.sub{color:var(--muted);font-size:1.06rem;line-height:1.65;margin:0 auto;max-width:600px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:570px;margin:34px auto 0}
 button{font:inherit;cursor:pointer;border:0;border-radius:15px;padding:14px 18px;font-weight:750;transition:transform .15s,filter .15s}
 button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08)}
 button:disabled{opacity:.55;cursor:not-allowed}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #a78bfa;outline-offset:3px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #a78bfa;outline-offset:3px}
 .primary{color:white;background:linear-gradient(105deg,#7c3aed,#3978ed);box-shadow:0 12px 32px #5639bb44}
 .secondary{color:#e5edff;background:#172440;border:1px solid #334565}
 .how{display:block;margin:20px auto 0;background:transparent;color:#b9c7e1;padding:10px 16px}
@@ -34,22 +33,21 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .feature h3{font-size:1rem;margin:0 0 7px}.feature p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5}
 footer{text-align:center;color:#71809e;font-size:.8rem;margin-top:54px}
 .overlay{position:fixed;inset:0;background:#030712bb;display:none;place-items:center;padding:18px;z-index:5}
-.overlay.open{display:grid}.modal{width:min(100%,420px);background:#111a30;border:1px solid #344568;border-radius:22px;padding:24px;box-shadow:0 24px 80px #0008}
+.overlay.open{display:grid}.modal{width:min(100%,440px);background:#111a30;border:1px solid #344568;border-radius:22px;padding:24px;box-shadow:0 24px 80px #0008}
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal h2{margin:0;font-size:1.35rem}.close{background:#202d49;color:#dce6fa;padding:8px 12px;border-radius:10px}
 label{display:block;color:#c4cee2;font-size:.9rem;margin:14px 0 7px}
-input,textarea{width:100%;background:#0a1225;color:white;border:1px solid #344568;border-radius:12px;padding:13px;font:inherit}
+input,textarea,select{width:100%;background:#0a1225;color:white;border:1px solid #344568;border-radius:12px;padding:13px;font:inherit}
 textarea{min-height:110px;resize:vertical}
 .modal .primary{width:100%;margin-top:18px}
 .note{color:#9eabc4;font-size:.88rem;line-height:1.5;margin:14px 0 0}
 .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1d2b49;border:1px solid #40577f;border-radius:12px;padding:12px 16px;color:white;transition:.2s;z-index:8;text-align:center;width:max-content;max-width:calc(100% - 32px)}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-[hidden]{display:none!important}
-#waitingRoom,#gameScreen{margin:35px auto 0;padding:28px;background:rgba(20,28,55,.65);border:1px solid rgba(130,120,255,.2);border-radius:22px;max-width:760px}
+.toast.show{opacity:1;transform:translate(-50%,0)}[hidden]{display:none!important}
+#waitingRoom,#gameScreen{margin:35px auto 0;padding:28px;background:rgba(20,28,55,.65);border:1px solid rgba(130,120,255,.2);border-radius:22px;max-width:800px}
 #roomPlayers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:25px 0}
 .player-slot{padding:16px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(160,170,220,.12);color:#cbd5ee}
 .room-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 #gameBoard{position:relative;width:min(100%,560px);aspect-ratio:1;margin:26px auto;background:rgba(13,20,42,.85);border:1px solid rgba(130,120,255,.25);border-radius:24px;overflow:hidden}
-.game-player{position:absolute;padding:12px 18px;background:#192747;border:1px solid #5365a5;border-radius:14px;color:#fff;font-weight:600;z-index:2;max-width:42%;overflow-wrap:anywhere}
+.game-player{position:absolute;padding:12px 18px;background:#192747;border:1px solid #5365a5;border-radius:14px;color:#fff;font-weight:600;z-index:2;max-width:42%;overflow-wrap:anywhere;text-align:center}
 .game-player-1{top:15px;left:50%;transform:translateX(-50%)}
 .game-player-2{right:15px;top:50%;transform:translateY(-50%)}
 .game-player-3{bottom:15px;left:50%;transform:translateX(-50%)}
@@ -60,603 +58,229 @@ textarea{min-height:110px;resize:vertical}
 #turnStatus{text-align:center;margin:15px 0}
 #questionArea{max-width:620px;margin:26px auto 0;text-align:left;background:#101a31;border:1px solid #2b3b60;border-radius:18px;padding:20px}
 #questionArea h2{text-align:center}
-.qa-panel{padding:14px;margin:14px 0;border-radius:12px;background:#0a1225;border:1px solid #273653;overflow-wrap:anywhere;white-space:pre-wrap}
-.qa-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.qa-actions button{width:100%;margin-top:10px}
+.qa-panel{padding:14px;margin:14px 0;border-radius:12px;background:#0a1225;border:1px solid #273653;overflow-wrap:anywhere;white-space:pre-wrap;min-height:48px}
+.qa-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.qa-actions button{width:100%;margin-top:10px}
 @media(max-width:650px){header{margin-bottom:42px}.features{grid-template-columns:1fr;margin-top:48px}.actions{grid-template-columns:1fr}.wrap{padding-top:20px}.feature{display:flex;gap:14px;align-items:flex-start}.ico{flex:none;margin:0}.sub{font-size:1rem}}
 @media(max-width:520px){#roomPlayers{grid-template-columns:1fr}#waitingRoom,#gameScreen{padding:20px 14px}.game-player{padding:8px 10px;font-size:12px}#bottle{font-size:48px}.qa-actions{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-  <div class="logo">Dmi <span>Cmi</span></div>
-  <div class="pill">● 2 oyunculu test sürümü</div>
-</header>
-
+<header><div class="logo">Dmi <span>Cmi</span></div><div class="pill">● 3–4 oyunculu v1.0</div></header>
 <main>
 <section class="hero" id="homeHero">
   <div class="kicker"><span class="dot"></span> Arkadaşlarınla aynı odada</div>
   <h1>D mi, <span class="gradient">C mi?</span></h1>
-  <p class="sub">Şişeyi çevirmenin dijital hâli. Odayı kur, arkadaşını davet et ve kimin soru sorup kimin cevaplayacağını şansa bırak.</p>
-  <div class="actions">
-    <button class="primary" id="createBtn">＋ Oda Oluştur</button>
-    <button class="secondary" id="joinBtn">Odaya Katıl</button>
-  </div>
+  <p class="sub">Şişeyi çevirmenin dijital hâli. Odayı kur, arkadaşlarını davet et ve kimin soru sorup kimin cevaplayacağını şansa bırak.</p>
+  <div class="actions"><button class="primary" id="createBtn">＋ Oda Oluştur</button><button class="secondary" id="joinBtn">Odaya Katıl</button></div>
   <button class="how" id="howBtn">Nasıl oynanır? <span aria-hidden="true">↗</span></button>
 </section>
-
 <section class="features" id="features">
-  <article class="feature"><div class="ico">⌘</div><div><h3>2 oyuncu, tek oda</h3><p>Her oyuncu kendi cihazından aynı oyun odasına katılır.</p></div></article>
-  <article class="feature"><div class="ico">↻</div><div><h3>Şansını dene</h3><p>Şişe çevrilir; seçilen oyuncu soruyu sorar, diğeri cevaplar.</p></div></article>
-  <article class="feature"><div class="ico">✦</div><div><h3>Soru-cevap</h3><p>Sorular ve cevaplar iki oyuncunun ekranında eş zamanlı görünür.</p></div></article>
+  <article class="feature"><div class="ico">⌘</div><div><h3>3–4 oyuncu</h3><p>Oda sahibi 3 veya 4 kişilik oda kurabilir.</p></div></article>
+  <article class="feature"><div class="ico">↻</div><div><h3>Şansını dene</h3><p>Şişe çevrilir; bir oyuncu sorar, başka bir oyuncu cevaplar.</p></div></article>
+  <article class="feature"><div class="ico">✦</div><div><h3>Soru-cevap</h3><p>Soru ve cevap bütün oyuncuların ekranında eş zamanlı görünür.</p></div></article>
 </section>
-
 <section class="hero" id="waitingRoom" hidden>
-  <div class="kicker"><span class="dot"></span> Oyun odası</div>
-  <h1>Bekleme <span class="gradient">Odası</span></h1>
+  <div class="kicker"><span class="dot"></span> Oyun odası</div><h1>Bekleme <span class="gradient">Odası</span></h1>
   <p class="sub">Oda kodu: <strong id="displayRoomCode">------</strong></p>
-  <div id="roomPlayers">
-    <div class="player-slot" id="playerSlot1">1. Oyuncu — Bekleniyor</div>
-    <div class="player-slot" id="playerSlot2">2. Oyuncu — Bekleniyor</div>
-  </div>
-  <p id="playerCount" class="note">Oyuncu sayısı: 0/2</p>
-  <p id="gameStatus" class="note">İki oyuncunun hazır olması bekleniyor.</p>
-  <div class="room-actions">
-    <button class="primary" id="readyBtn">Hazırım!</button>
-    <button class="secondary" id="leaveRoomBtn">Ana ekrana dön</button>
-  </div>
+  <div id="roomPlayers"></div>
+  <p id="playerCount" class="note">Oyuncu sayısı: 0/3</p>
+  <p id="gameStatus" class="note">Oyuncuların katılması ve hazır olması bekleniyor.</p>
+  <div class="room-actions"><button class="primary" id="readyBtn">Hazırım!</button><button class="secondary" id="leaveRoomBtn">Odadan Ayrıl</button></div>
 </section>
-
 <section id="gameScreen" class="hero" hidden>
-  <div class="kicker"><span class="dot"></span> Dmi Cmi — Oyun başladı</div>
-  <h1>Oyun <span class="gradient">Tahtası</span></h1>
-  <p class="sub">Şişeyi çevir ve kimin soru soracağını belirle!</p>
+  <div class="kicker"><span class="dot"></span> Dmi Cmi v1.0 — Oyun başladı</div><h1>Oyun <span class="gradient">Tahtası</span></h1>
+  <p class="sub">Şişeyi çevir ve soru soracak oyuncuyla cevaplayacak oyuncuyu belirle!</p>
   <div id="gameBoard">
     <div class="game-player game-player-1" id="gamePlayer1">1. Oyuncu</div>
     <div class="game-player game-player-2" id="gamePlayer2">2. Oyuncu</div>
+    <div class="game-player game-player-3" id="gamePlayer3" hidden>3. Oyuncu</div>
+    <div class="game-player game-player-4" id="gamePlayer4" hidden>4. Oyuncu</div>
     <div id="bottle">🍾</div>
   </div>
   <p id="turnStatus" class="note">Şişeyi çevirmeye hazır!</p>
-  <button class="primary" id="spinBtn">Şişeyi Çevir</button>
-
+  <div class="room-actions"><button class="primary" id="spinBtn">Şişeyi Çevir</button><button class="secondary" id="leaveGameBtn">Odadan Ayrıl</button></div>
   <div id="questionArea" hidden>
-    <h2>Soru-Cevap</h2>
-    <p id="questionerStatus" class="note"></p>
-
-    <div id="askerPanel" hidden>
-      <label for="questionInput">Sorunu yaz</label>
-      <textarea id="questionInput" maxlength="500" placeholder="Sorunu buraya yaz..."></textarea>
-      <button class="primary" id="sendQuestionBtn">Soruyu Gönder</button>
-    </div>
-
-    <div id="answererPanel" hidden>
-      <label for="answerInput">Cevabını yaz</label>
-      <textarea id="answerInput" maxlength="500" placeholder="Cevabını buraya yaz..."></textarea>
-      <button class="primary" id="sendAnswerBtn">Cevabı Gönder</button>
-    </div>
-
-    <h3>Gönderilen soru</h3>
-    <div class="qa-panel" id="questionDisplay">Henüz soru gönderilmedi.</div>
-    <button class="secondary" id="speakQuestionBtn" type="button">Soruyu Sesli Oku</button>
-    <h3 style="margin-top:22px">Verilen cevap</h3>
-    <div class="qa-panel" id="answerDisplay">Henüz cevap gönderilmedi.</div>
-    <button class="secondary" id="speakAnswerBtn" type="button">Cevabı Sesli Oku</button>
+    <h2>Soru-Cevap</h2><p id="questionerStatus" class="note"></p>
+    <div id="askerPanel" hidden><label for="questionInput">Sorunu yaz</label><textarea id="questionInput" maxlength="500" placeholder="Sorunu buraya yaz..."></textarea><button class="primary" id="sendQuestionBtn">Soruyu Gönder</button></div>
+    <div id="answererPanel" hidden><label for="answerInput">Cevabını yaz</label><textarea id="answerInput" maxlength="500" placeholder="Cevabını buraya yaz..."></textarea><button class="primary" id="sendAnswerBtn">Cevabı Gönder</button></div>
+    <h3>Gönderilen soru</h3><div class="qa-panel" id="questionDisplay">Henüz soru gönderilmedi.</div><button class="secondary" id="speakQuestionBtn" type="button">Soruyu Sesli Oku</button>
+    <h3 style="margin-top:22px">Verilen cevap</h3><div class="qa-panel" id="answerDisplay">Henüz cevap gönderilmedi.</div><button class="secondary" id="speakAnswerBtn" type="button">Cevabı Sesli Oku</button>
   </div>
 </section>
 </main>
-
-<footer>Dmi Cmi tarafından geliştirildi.</footer>
+<footer>Dmi Cmi v1.0</footer>
 </div>
-
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal">
-    <div class="modal-head"><h2 id="modalTitle">Oda Oluştur</h2><button class="close" id="closeBtn" aria-label="Kapat">✕</button></div>
-    <div id="modalBody"></div>
-  </div>
-</div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Oda Oluştur</h2><button class="close" id="closeBtn" aria-label="Kapat">✕</button></div><div id="modalBody"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-
 <script>
-const overlay = document.getElementById('overlay');
-const modalTitle = document.getElementById('modalTitle');
-const modalBody = document.getElementById('modalBody');
-
-function showToast(message) {
-  const toast = document.getElementById('toast');
-  toast.textContent = message;
-  toast.classList.add('show');
-  window.setTimeout(() => toast.classList.remove('show'), 2800);
+const $ = id => document.getElementById(id);
+const overlay=$('overlay'), modalTitle=$('modalTitle'), modalBody=$('modalBody');
+function showToast(message){const t=$('toast');t.textContent=message;t.classList.add('show');window.setTimeout(()=>t.classList.remove('show'),3000)}
+function closeModal(){overlay.classList.remove('open')}
+function showHome(){
+myReadyState=false;
+  $('homeHero').hidden=false;$('features').hidden=false;$('waitingRoom').hidden=true;$('gameScreen').hidden=true;
+  $('readyBtn').textContent='Hazırım!';$('readyBtn').disabled=false;
 }
-
-function closeModal() {
-  overlay.classList.remove('open');
-}
-
-function showWaitingRoom(code) {
-  document.getElementById('homeHero').hidden = true;
-  document.getElementById('features').hidden = true;
-  document.getElementById('waitingRoom').hidden = false;
-  document.getElementById('gameScreen').hidden = true;
-  document.getElementById('displayRoomCode').textContent = code;
-  window.watchRoom(code);
-}
-
-function openModal(kind) {
+function showWaitingRoom(code){$('homeHero').hidden=true;$('features').hidden=true;$('waitingRoom').hidden=false;$('gameScreen').hidden=true;$('displayRoomCode').textContent=code;window.watchRoom(code)}
+function openModal(kind){
   overlay.classList.add('open');
-  if (kind === 'create') {
-    modalTitle.textContent = 'Oda Oluştur';
-    modalBody.innerHTML = `
-      <label for="playerName">Oyuncu adın</label>
-      <input id="playerName" maxlength="16" placeholder="Örn. Filozof" autocomplete="nickname">
-      <p class="note">Odan oluşturulacak. Arkadaşın 6 haneli oda koduyla katılabilir.</p>
-      <button class="primary" id="continueBtn">Devam Et</button>`;
-    document.getElementById('continueBtn').onclick = async () => {
-      const name = document.getElementById('playerName').value;
-      try {
-        const code = await window.createRoom(name);
-        closeModal();
-        showWaitingRoom(code);
-        showToast('Odan oluşturuldu! Kod: ' + code);
-      } catch (error) {
-        console.error(error);
-        showToast('Oda oluşturulamadı: ' + error.message);
-      }
-    };
-  } else {
-    modalTitle.textContent = 'Odaya Katıl';
-    modalBody.innerHTML = `
-      <label for="joinName">Oyuncu adın</label>
-      <input id="joinName" maxlength="16" placeholder="Örn. Filozof" autocomplete="nickname">
-      <label for="roomCode">Oda kodu</label>
-      <input id="roomCode" maxlength="6" placeholder="6 haneli kod" inputmode="numeric">
-      <p class="note">Arkadaşının verdiği 6 haneli oda kodunu gir.</p>
-      <button class="primary" id="joinContinue">Katıl</button>`;
-    document.getElementById('joinContinue').onclick = async () => {
-      const name = document.getElementById('joinName').value;
-      const code = document.getElementById('roomCode').value;
-      try {
-        const slot = await window.joinRoom(name, code);
-        closeModal();
-        showWaitingRoom(code.trim());
-        showToast('Odaya katıldın! Oyuncu sıran: ' + slot);
-      } catch (error) {
-        console.error(error);
-        showToast('Katılım başarısız: ' + error.message);
-      }
-    };
+  if(kind==='create'){
+    modalTitle.textContent='Oda Oluştur';
+    modalBody.innerHTML=`<label for="playerName">Oyuncu adın</label><input id="playerName" maxlength="16" placeholder="Örn. Filozof" autocomplete="nickname"><label for="capacityInput">Oda kapasitesi</label><select id="capacityInput"><option value="3">3 oyuncu</option><option value="4">4 oyuncu</option></select><p class="note">Oda kapasitesini seç. Oyun, seçilen sayıda oyuncu katılıp herkes hazır olduğunda başlar.</p><button class="primary" id="continueBtn">Oda Oluştur</button>`;
+    $('continueBtn').onclick=async()=>{try{const code=await window.createRoom($('playerName').value,Number($('capacityInput').value));closeModal();showWaitingRoom(code);showToast('Oda oluşturuldu! Kod: '+code)}catch(e){console.error(e);showToast('Oda oluşturulamadı: '+e.message)}};
+  }else{
+    modalTitle.textContent='Odaya Katıl';
+    modalBody.innerHTML=`<label for="joinName">Oyuncu adın</label><input id="joinName" maxlength="16" placeholder="Örn. Filozof" autocomplete="nickname"><label for="roomCode">Oda kodu</label><input id="roomCode" maxlength="6" placeholder="6 haneli kod" inputmode="numeric"><p class="note">Arkadaşının verdiği 6 haneli oda kodunu gir.</p><button class="primary" id="joinContinue">Katıl</button>`;
+    $('joinContinue').onclick=async()=>{try{const code=$('roomCode').value.trim();const slot=await window.joinRoom($('joinName').value,code);closeModal();showWaitingRoom(code);showToast('Odaya katıldın! Oyuncu sıran: '+slot)}catch(e){console.error(e);showToast('Katılım başarısız: '+e.message)}};
   }
 }
-
-document.getElementById('createBtn').onclick = () => openModal('create');
-document.getElementById('joinBtn').onclick = () => openModal('join');
-document.getElementById('closeBtn').onclick = closeModal;
-overlay.addEventListener('click', event => {
-  if (event.target === overlay) closeModal();
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') closeModal();
-});
-
-document.getElementById('howBtn').onclick = () => {
-  modalTitle.textContent = 'Nasıl oynanır?';
-  overlay.classList.add('open');
-  modalBody.innerHTML = `
-    <ol style="color:#c4cee2;line-height:1.8;padding-left:22px">
-      <li>Bir oyuncu oda oluşturur, diğeri kodla katılır.</li>
-      <li>İki oyuncu da Hazırım düğmesine basar.</li>
-      <li>Oyunculardan biri şişeyi çevirir.</li>
-      <li>Seçilen oyuncu soruyu yazar; diğer oyuncu cevaplar.</li>
-      <li>İki cihazda da soru ve cevap görünür.</li>
-    </ol>
-    <button class="primary" id="gotIt">Anladım</button>`;
-  document.getElementById('gotIt').onclick = closeModal;
-};
-
-let myReadyState = false;
-
-document.getElementById('readyBtn').onclick = async () => {
-  const button = document.getElementById('readyBtn');
-  button.disabled = true;
-  try {
-    myReadyState = !myReadyState;
-    await window.setPlayerReady(myReadyState);
-    button.textContent = myReadyState ? 'Hazır ✓' : 'Hazırım!';
-    showToast(myReadyState ? 'Hazır oldun!' : 'Hazır durumun kaldırıldı.');
-  } catch (error) {
-    myReadyState = !myReadyState;
-    console.error(error);
-    showToast('Hazır durumu değiştirilemedi: ' + error.message);
-  } finally {
-    button.disabled = false;
-  }
-};
-
-document.getElementById('leaveRoomBtn').onclick = () => {
-  showToast('Odadan ayrılma henüz sunucu tarafında etkin değil. Sayfayı yenileyerek oturumu sıfırlayabilirsin.');
-};
-
-document.getElementById('spinBtn').onclick = async () => {
-  const button = document.getElementById('spinBtn');
-  button.disabled = true;
-  try {
-    await window.spinBottle();
-  } catch (error) {
-    console.error(error);
-    showToast('Şişe çevrilemedi: ' + error.message);
-  } finally {
-    button.disabled = false;
-  }
-};
-
-document.getElementById('sendQuestionBtn').onclick = async () => {
-  const input = document.getElementById('questionInput');
-  const button = document.getElementById('sendQuestionBtn');
-  button.disabled = true;
-  try {
-    await window.sendQuestion(input.value);
-    input.value = '';
-    showToast('Soru gönderildi!');
-  } catch (error) {
-    console.error(error);
-    showToast('Soru gönderilemedi: ' + error.message);
-  } finally {
-    button.disabled = false;
-  }
-};
-
-function speakText(elementId) {
-  const text = document.getElementById(elementId).textContent.trim();
-  if (!text || text.startsWith('Henüz')) {
-    showToast('Önce bir metin gönderilmeli.');
-    return;
-  }
-  if (!('speechSynthesis' in window)) {
-    showToast('Bu tarayıcı sesli okumayı desteklemiyor.');
-    return;
-  }
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'tr-TR';
-  utterance.rate = 0.95;
-  window.speechSynthesis.speak(utterance);
-}
-
-document.getElementById('speakQuestionBtn').onclick = () => speakText('questionDisplay');
-document.getElementById('speakAnswerBtn').onclick = () => speakText('answerDisplay');
-
-document.getElementById('sendAnswerBtn').onclick = async () => {
-  const input = document.getElementById('answerInput');
-  const button = document.getElementById('sendAnswerBtn');
-  button.disabled = true;
-  try {
-    await window.sendAnswer(input.value);
-    input.value = '';
-    showToast('Cevap gönderildi!');
-  } catch (error) {
-    console.error(error);
-    showToast('Cevap gönderilemedi: ' + error.message);
-  } finally {
-    button.disabled = false;
-  }
-};
+$('createBtn').onclick=()=>openModal('create');$('joinBtn').onclick=()=>openModal('join');$('closeBtn').onclick=closeModal;
+overlay.addEventListener('click',e=>{if(e.target===overlay)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+$('howBtn').onclick=()=>{modalTitle.textContent='Nasıl oynanır?';overlay.classList.add('open');modalBody.innerHTML=`<ol style="color:#c4cee2;line-height:1.8;padding-left:22px"><li>Oda sahibi 3 veya 4 kişilik oda kurar.</li><li>Arkadaşlar oda koduyla katılır.</li><li>Herkes hazır olduğunda oyun başlar.</li><li>Şişe, soru soracak ve cevaplayacak iki farklı oyuncuyu seçer.</li><li>Önce soru gönderilir, ardından yalnızca seçilen cevaplayıcı cevap verir.</li><li>Soru ve cevap tamamlanınca yeni tur açılır.</li></ol><button class="primary" id="gotIt">Anladım</button>`;$('gotIt').onclick=closeModal};
+let myReadyState=false;
+window.resetReadyState=()=>{myReadyState=false};
+$('readyBtn').onclick=async()=>{const b=$('readyBtn');b.disabled=true;try{myReadyState=!myReadyState;await window.setPlayerReady(myReadyState);showToast(myReadyState?'Hazır oldun!':'Hazır durumun kaldırıldı.')}catch(e){myReadyState=!myReadyState;showToast('Hazır durumu değiştirilemedi: '+e.message)}finally{b.disabled=false}};
+async function leaveCurrentRoom(){try{await window.leaveRoom();showHome();showToast('Odadan ayrıldın.')}catch(e){console.error(e);showToast('Odadan ayrılamadın: '+e.message)}}
+$('leaveRoomBtn').onclick=leaveCurrentRoom;$('leaveGameBtn').onclick=leaveCurrentRoom;
+$('spinBtn').onclick=async()=>{const b=$('spinBtn');b.disabled=true;try{await window.spinBottle()}catch(e){showToast('Şişe çevrilemedi: '+e.message)}finally{b.disabled=false}};
+$('sendQuestionBtn').onclick=async()=>{const b=$('sendQuestionBtn'),input=$('questionInput');b.disabled=true;try{await window.sendQuestion(input.value);input.value='';showToast('Soru gönderildi!')}catch(e){showToast('Soru gönderilemedi: '+e.message)}finally{b.disabled=false}};
+$('sendAnswerBtn').onclick=async()=>{const b=$('sendAnswerBtn'),input=$('answerInput');b.disabled=true;try{await window.sendAnswer(input.value);input.value='';showToast('Cevap gönderildi!')}catch(e){showToast('Cevap gönderilemedi: '+e.message)}finally{b.disabled=false}};
+function speakText(id){const value=$(id).textContent.trim();if(!value||value.startsWith('Henüz'))return showToast('Önce bir metin gönderilmeli.');if(!('speechSynthesis'in window))return showToast('Bu tarayıcı sesli okumayı desteklemiyor.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(value);u.lang='tr-TR';u.rate=.95;speechSynthesis.speak(u)}
+$('speakQuestionBtn').onclick=()=>speakText('questionDisplay');$('speakAnswerBtn').onclick=()=>speakText('answerDisplay');
 </script>
-
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {
-  getDatabase, ref, get, set, runTransaction, onValue, serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
-import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyD2lXnT5zej0U5lb7oxB1u5G8IC6iSxxyA",
-  authDomain: "dmi-cmi-43680.firebaseapp.com",
-  databaseURL: "https://dmi-cmi-43680-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "dmi-cmi-43680",
-  storageBucket: "dmi-cmi-43680.firebasestorage.app",
-  messagingSenderId: "822318075027",
-  appId: "1:822318075027:web:b64ed615b87805658a9166"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getDatabase(app);
-const auth = getAuth(app);
-
-const authReady = signInAnonymously(auth).then(({user}) => {
-  console.log("Oyuncu girişi başarılı!", user.uid);
-  return user;
-}).catch(error => {
-  console.error("Giriş hatası:", error);
-  throw error;
-});
-
-let currentRoomCode = null;
-let currentPlayerSlot = null;
-let stopPlayersListener = null;
-let stopGameListener = null;
-
-function generateRoomCode() {
-  return String(Math.floor(100000 + Math.random() * 900000));
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getDatabase,ref,get,set,update,remove,runTransaction,onValue} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+import {getAuth,signInAnonymously} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+const firebaseConfig={apiKey:"AIzaSyD2lXnT5zej0U5lb7oxB1u5G8IC6iSxxyA",authDomain:"dmi-cmi-43680.firebaseapp.com",databaseURL:"https://dmi-cmi-43680-default-rtdb.europe-west1.firebasedatabase.app",projectId:"dmi-cmi-43680",storageBucket:"dmi-cmi-43680.firebasestorage.app",messagingSenderId:"822318075027",appId:"1:822318075027:web:b64ed615b87805658a9166"};
+const app=initializeApp(firebaseConfig),db=getDatabase(app),auth=getAuth(app);
+const authReady=signInAnonymously(auth).then(x=>x.user);
+let currentRoomCode=null,currentPlayerSlot=null,currentCapacity=0,stopPlayers=null,stopGame=null,stopInfo=null,leaving=false;
+const roomPath=()=>`rooms/${currentRoomCode}`;
+function stopWatching(){[stopPlayers,stopGame,stopInfo].forEach(fn=>{if(fn)fn()});stopPlayers=stopGame=stopInfo=null}
+function generateRoomCode(){return String(Math.floor(100000+Math.random()*900000))}
+async function createRoom(playerName,capacity){
+ const user=await authReady;playerName=String(playerName||'').trim().slice(0,16);
+ if(!playerName)throw Error('Oyuncu adı boş olamaz.');if(![3,4].includes(capacity))throw Error('Oda 3 veya 4 kişilik olmalı.');
+ for(let i=0;i<12;i++){
+  const code=generateRoomCode(),infoRef=ref(db,`rooms/${code}/info`);
+  const tx=await runTransaction(infoRef,old=>old===null?{ownerUid:user.uid,status:'waiting',capacity,createdAt:Date.now()}:undefined,{applyLocally:false});
+  if(!tx.committed)continue;
+  try{await set(ref(db,`rooms/${code}/players/1`),{uid:user.uid,name:playerName,ready:false,joinedAt:Date.now()})}
+  catch(e){await update(infoRef,{status:'closed'}).catch(()=>{});throw Error('Oda açıldı ancak oyuncu kaydedilemedi: '+e.message)}
+  currentRoomCode=code;currentPlayerSlot=1;currentCapacity=capacity;return code;
+ }
+ throw Error('Oda kodu oluşturulamadı. Tekrar dene.')
 }
-
-async function createRoom(playerName) {
-  const user = await authReady;
-  playerName = String(playerName || '').trim().slice(0, 16);
-  if (!playerName) throw new Error("Oyuncu adı boş olamaz.");
-
-  for (let attempt = 0; attempt < 10; attempt++) {
-    const code = generateRoomCode();
-    const infoRef = ref(db, `rooms/${code}/info`);
-    const result = await runTransaction(infoRef, room => {
-      if (room !== null) return;
-      return {
-        ownerUid: user.uid,
-        status: "waiting",
-        createdAt: Date.now()
-      };
-    }, {applyLocally: false});
-
-    if (!result.committed) continue;
-
-    try {
-      await set(ref(db, `rooms/${code}/players/1`), {
-        uid: user.uid,
-        name: playerName,
-        ready: false,
-        joinedAt: Date.now()
-      });
-    } catch (error) {
-      console.error("Oyuncu kaydı başarısız; oda bilgisi oluşturulmuş olabilir.", error);
-      throw new Error("Oda kaydedildi ancak oyuncu kaydı tamamlanamadı. Yeni oda oluşturmayı dene.");
-    }
-
-    currentRoomCode = code;
-    currentPlayerSlot = 1;
-    return code;
+async function joinRoom(playerName,roomCode){
+ const user=await authReady;playerName=String(playerName||'').trim().slice(0,16);roomCode=String(roomCode||'').trim();
+ if(!playerName)throw Error('Oyuncu adı boş olamaz.');if(!/^\d{6}$/.test(roomCode))throw Error('Oda kodu 6 haneli olmalı.');
+ const infoSnap=await get(ref(db,`rooms/${roomCode}/info`));if(!infoSnap.exists())throw Error('Bu oda bulunamadı.');
+ const info=infoSnap.val();if(info.status!=='waiting')throw Error('Bu oda artık katılıma açık değil.');
+ const capacity=Number(info.capacity);if(![3,4].includes(capacity))throw Error('Oda kapasitesi geçersiz.');
+ for(let slot=2;slot<=capacity;slot++){
+  const pRef=ref(db,`rooms/${roomCode}/players/${slot}`);
+  try{const tx=await runTransaction(pRef,old=>old===null?{uid:user.uid,name:playerName,ready:false,joinedAt:Date.now()}:undefined,{applyLocally:false});
+   if(tx.committed){currentRoomCode=roomCode;currentPlayerSlot=slot;currentCapacity=capacity;return slot}
+  }catch(e){if(e.code!=='PERMISSION_DENIED')throw e}
+ }
+ throw Error('Oda dolu veya katılım izni reddedildi.')
+}
+async function setPlayerReady(ready){
+ if(!currentRoomCode||!currentPlayerSlot)throw Error('Oyuncu odada bulunamadı.');
+ const pRef=ref(db,`${roomPath()}/players/${currentPlayerSlot}`);
+ const tx=await runTransaction(pRef,p=>{if(!p)return;p.ready=!!ready;return p},{applyLocally:false});
+ if(!tx.committed)throw Error('Hazır durumu kaydedilemedi.')
+}
+async function leaveRoom(){
+ if(!currentRoomCode||!currentPlayerSlot)return;
+ if(leaving)return;leaving=true;
+ const code=currentRoomCode,slot=currentPlayerSlot;
+ try{
+  const [infoSnap,gameSnap]=await Promise.all([get(ref(db,`rooms/${code}/info`)),get(ref(db,`rooms/${code}/game`))]);
+  const info=infoSnap.val()||{},game=gameSnap.val();
+  if(slot===1||(game&&game.phase!=='complete'&&game.phase!=='')||gameSnap.exists()){
+   await update(ref(db,`rooms/${code}/info`),{status:'closed'});
   }
-  throw new Error("Oda kodu oluşturulamadı. Tekrar dene.");
+  await remove(ref(db,`rooms/${code}/players/${slot}`));
+ }finally{
+  stopWatching();currentRoomCode=null;currentPlayerSlot=null;currentCapacity=0;leaving=false;
+ }
 }
-
-async function joinRoom(playerName, roomCode) {
-  const user = await authReady;
-  playerName = String(playerName || '').trim().slice(0, 16);
-  roomCode = String(roomCode || '').trim();
-
-  if (!playerName) throw new Error("Oyuncu adı boş olamaz.");
-  if (!/^\d{6}$/.test(roomCode)) throw new Error("Oda kodu 6 haneli olmalı.");
-
-  const infoSnapshot = await get(ref(db, `rooms/${roomCode}/info`));
-  if (!infoSnapshot.exists()) throw new Error("Bu oda bulunamadı.");
-  if (infoSnapshot.val().status !== "waiting") throw new Error("Bu oda şu anda katılıma açık değil.");
-
-  for (let slot = 2; slot <= 2; slot++) {
-    try {
-      const playerRef = ref(db, `rooms/${roomCode}/players/${slot}`);
-      const result = await runTransaction(playerRef, player => {
-        if (player !== null) return;
-        return {
-          uid: user.uid,
-          name: playerName,
-          ready: false,
-          joinedAt: Date.now()
-        };
-      }, {applyLocally: false});
-
-      if (result.committed) {
-        currentRoomCode = roomCode;
-        currentPlayerSlot = slot;
-        return slot;
-      }
-    } catch (error) {
-      if (error.code !== "PERMISSION_DENIED") throw error;
-    }
-  }
-  throw new Error("Bu oda dolu veya katılım izni reddedildi.");
+function renderPlayers(players,capacity){
+ const holder=document.getElementById('roomPlayers');holder.innerHTML='';
+ for(let slot=1;slot<=capacity;slot++){
+  const p=players[slot],div=document.createElement('div');div.className='player-slot';
+  div.textContent=p?`${slot}. ${p.name}${p.ready?' — Hazır ✓':' — Bekliyor'}`:`${slot}. Oyuncu — Bekleniyor`;holder.appendChild(div);
+  const gameLabel=document.getElementById(`gamePlayer${slot}`);gameLabel.hidden=false;gameLabel.textContent=p?`${slot}. ${p.name}`:`${slot}. Oyuncu`;
+ }
+ for(let slot=capacity+1;slot<=4;slot++)document.getElementById(`gamePlayer${slot}`).hidden=true;
 }
-
-async function setPlayerReady(ready) {
-  if (!currentRoomCode || !currentPlayerSlot) throw new Error("Oyuncu odada bulunamadı.");
-  const playerRef = ref(db, `rooms/${currentRoomCode}/players/${currentPlayerSlot}`);
-  const result = await runTransaction(playerRef, player => {
-    if (!player) return;
-    player.ready = Boolean(ready);
-    return player;
-  });
-  if (!result.committed) throw new Error("Hazır durumu kaydedilemedi.");
+function updateGameUI(game){
+ const area=document.getElementById('questionArea'),askPanel=document.getElementById('askerPanel'),answerPanel=document.getElementById('answererPanel'),spin=document.getElementById('spinBtn');
+ if(!game){area.hidden=true;spin.disabled=false;spin.textContent='Şişeyi Çevir';document.getElementById('turnStatus').textContent='Şişeyi çevirmeye hazır!';return}
+ area.hidden=false;
+ const isAsker=Number(game.selectedPlayer)===Number(currentPlayerSlot),isAnswerer=Number(game.answererPlayer)===Number(currentPlayerSlot);
+ const phase=game.phase,isComplete=phase==='complete';
+ document.getElementById('questionerStatus').textContent=isComplete?'Bu turun soru-cevap bölümü tamamlandı. Yeni tur başlatılabilir.':isAsker?(phase==='asking'?'Sen soruyu soracaksın.':'Sorun gönderildi; cevap bekleniyor.'):isAnswerer?(phase==='answering'?'Soru geldi! Şimdi cevabını yazabilirsin.':'Diğer oyuncunun sorusu bekleniyor.'):'Bu turda sen izleyicisin. Soru ve cevabı bekleyebilirsin.';
+ askPanel.hidden=!(isAsker&&phase==='asking');answerPanel.hidden=!(isAnswerer&&phase==='answering');
+ spin.disabled=!(isComplete);spin.textContent=isComplete?'Yeni Tur İçin Şişeyi Çevir':'Soru-Cevap Tamamlansın';
+ document.getElementById('questionDisplay').textContent=game.question||'Henüz soru gönderilmedi.';
+ document.getElementById('answerDisplay').textContent=game.answer||'Henüz cevap gönderilmedi.';
 }
-
-function updateRoleUI(game) {
-  const area = document.getElementById('questionArea');
-  const askerPanel = document.getElementById('askerPanel');
-  const answererPanel = document.getElementById('answererPanel');
-  const spinButton = document.getElementById('spinBtn');
-
-  if (!game || !game.selectedPlayer) {
-    area.hidden = true;
-    spinButton.disabled = false;
-    return;
-  }
-
-  area.hidden = false;
-  const isAsker = Number(game.selectedPlayer) === Number(currentPlayerSlot);
-  const phase = game.phase || 'asking';
-  const isAsking = phase === 'asking';
-  const isAnswering = phase === 'answering';
-  const isComplete = phase === 'complete';
-
-  document.getElementById('questionerStatus').textContent =
-    isComplete
-      ? 'Bu turun soru-cevap bölümü tamamlandı. Yeni tur başlatılabilir.'
-      : isAsker
-        ? (isAsking ? 'Sen soruyu soracaksın. Sorunu yazıp gönder.' : 'Sorun gönderildi. Diğer oyuncunun cevabı bekleniyor.')
-        : (isAnswering ? 'Soru geldi! Şimdi cevabını yazabilirsin.' : 'Diğer oyuncunun sorusu bekleniyor.');
-
-  askerPanel.hidden = !(isAsker && isAsking);
-  answererPanel.hidden = !( !isAsker && isAnswering );
-  spinButton.disabled = !isComplete;
-  spinButton.textContent = isComplete ? 'Yeni Tur İçin Şişeyi Çevir' : 'Soru-Cevap Tamamlansın';
-  document.getElementById('questionDisplay').textContent =
-    game.question || 'Henüz soru gönderilmedi.';
-  document.getElementById('answerDisplay').textContent =
-    game.answer || 'Henüz cevap gönderilmedi.';
+function exitClosedRoom(){
+window.resetReadyState?.();
+ if(leaving)return;stopWatching();currentRoomCode=null;currentPlayerSlot=null;currentCapacity=0;document.getElementById('homeHero').hidden=false;document.getElementById('features').hidden=false;document.getElementById('waitingRoom').hidden=true;document.getElementById('gameScreen').hidden=true;showToast('Oda kapatıldı. Ana ekrana döndün.');
 }
-function watchRoom(roomCode) {
-  if (stopPlayersListener) stopPlayersListener();
-  if (stopGameListener) stopGameListener();
-
-  const playersRef = ref(db, `rooms/${roomCode}/players`);
-  stopPlayersListener = onValue(playersRef, snapshot => {
-    const players = snapshot.val() || {};
-    const count = Object.keys(players).length;
-    document.getElementById('playerCount').textContent = `Oyuncu sayısı: ${count}/2`;
-
-    for (let slot = 1; slot <= 2; slot++) {
-      const player = players[slot];
-      const label = player
-        ? `${slot}. ${player.name}${player.ready ? ' — Hazır ✓' : ' — Bekliyor'}`
-        : `${slot}. Oyuncu — Bekleniyor`;
-      document.getElementById(`playerSlot${slot}`).textContent = label;
-      document.getElementById(`gamePlayer${slot}`).textContent = player ? `${slot}. ${player.name}` : `${slot}. Oyuncu`;
-    }
-
-    const allReady = [1, 2].every(slot => players[slot]?.ready === true);
-    document.getElementById('gameStatus').textContent = allReady
-      ? 'İki oyuncu da hazır! Oyun başladı.'
-      : 'İki oyuncunun hazır olması bekleniyor.';
-
-    if (allReady) {
-      document.getElementById('waitingRoom').hidden = true;
-      document.getElementById('gameScreen').hidden = false;
-    } else {
-      document.getElementById('waitingRoom').hidden = false;
-      document.getElementById('gameScreen').hidden = true;
-    }
-
-    if (currentPlayerSlot && players[currentPlayerSlot]) {
-      const ready = players[currentPlayerSlot].ready === true;
-      document.getElementById('readyBtn').textContent = ready ? 'Hazır ✓' : 'Hazırım!';
-    }
-  }, error => {
-    console.error("Oyuncu listesi dinlenemedi:", error);
-    showToast("Oyuncu listesi güncellenemedi: " + error.message);
-  });
-
-  const gameRef = ref(db, `rooms/${roomCode}/game`);
-  stopGameListener = onValue(gameRef, snapshot => {
-    const game = snapshot.val();
-    if (!game || !game.selectedPlayer) {
-      document.getElementById('turnStatus').textContent = 'Şişeyi çevirmeye hazır!';
-      document.getElementById('questionDisplay').textContent = 'Henüz soru gönderilmedi.';
-      document.getElementById('answerDisplay').textContent = 'Henüz cevap gönderilmedi.';
-      updateRoleUI(null);
-      return;
-    }
-
-    const phaseText = game.phase === 'complete'
-      ? 'Tur tamamlandı.'
-      : game.phase === 'answering'
-        ? 'Soru gönderildi, cevap bekleniyor.'
-        : 'Soru bekleniyor.';
-    document.getElementById('turnStatus').textContent =
-      `${game.selectedPlayer}. oyuncu soruyu soracak. Tur: ${game.round} — ${phaseText}`;
-
-    document.getElementById('questionDisplay').textContent =
-      game.question || 'Henüz soru gönderilmedi.';
-    document.getElementById('answerDisplay').textContent =
-      game.answer || 'Henüz cevap gönderilmedi.';
-
-    if (game.phase === 'asking') {
-      const bottle = document.getElementById('bottle');
-      bottle.classList.remove('spinning');
-      void bottle.offsetWidth;
-      bottle.classList.add('spinning');
-      window.setTimeout(() => bottle.classList.remove('spinning'), 2000);
-    }
-    updateRoleUI(game);
-  }, error => {
-    console.error("Oyun durumu dinlenemedi:", error);
-    showToast("Oyun durumu alınamadı: " + error.message);
-  });
+function watchRoom(code){
+ stopWatching();
+ stopInfo=onValue(ref(db,`rooms/${code}/info`),snap=>{const info=snap.val();if(!info||info.status==='closed'){exitClosedRoom();return}currentCapacity=Number(info.capacity)||3});
+ stopPlayers=onValue(ref(db,`rooms/${code}/players`),snap=>{
+  const players=snap.val()||{},count=Object.keys(players).length,capacity=currentCapacity||3;
+  renderPlayers(players,capacity);document.getElementById('playerCount').textContent=`Oyuncu sayısı: ${count}/${capacity}`;
+  const allReady=Array.from({length:capacity},(_,i)=>i+1).every(s=>players[s]?.ready===true);
+  document.getElementById('gameStatus').textContent=allReady?'Herkes hazır! Oyun başladı.':`${capacity} oyuncunun katılması ve herkesin hazır olması bekleniyor.`;
+  if(allReady){document.getElementById('waitingRoom').hidden=true;document.getElementById('gameScreen').hidden=false}
+  else{document.getElementById('waitingRoom').hidden=false;document.getElementById('gameScreen').hidden=true}
+  if(currentPlayerSlot&&players[currentPlayerSlot]){const ready=players[currentPlayerSlot].ready===true;document.getElementById('readyBtn').textContent=ready?'Hazır ✓':'Hazırım!'}
+ },e=>showToast('Oyuncu listesi alınamadı: '+e.message));
+ stopGame=onValue(ref(db,`rooms/${code}/game`),snap=>{
+  const game=snap.val();if(!game){updateGameUI(null);return}
+  const phaseText=game.phase==='complete'?'Tur tamamlandı.':game.phase==='answering'?'Cevap bekleniyor.':'Soru bekleniyor.';
+  document.getElementById('turnStatus').textContent=`${game.selectedPlayer}. oyuncu soruyor; ${game.answererPlayer}. oyuncu cevaplıyor. Tur: ${game.round} — ${phaseText}`;
+  if(game.phase==='asking'){const bottle=document.getElementById('bottle');bottle.classList.remove('spinning');void bottle.offsetWidth;bottle.classList.add('spinning');setTimeout(()=>bottle.classList.remove('spinning'),2000)}
+  updateGameUI(game);
+ },e=>showToast('Oyun durumu alınamadı: '+e.message));
 }
-
-async function spinBottle() {
-  const user = await authReady;
-  if (!currentRoomCode || !currentPlayerSlot) throw new Error("Bir oyun odasında değilsin.");
-
-  const gameRef = ref(db, `rooms/${currentRoomCode}/game`);
-  const result = await runTransaction(gameRef, game => {
-    if (game && game.phase !== 'complete') return;
-    const round = Number(game?.round || 0) + 1;
-    const selectedPlayer = Math.floor(Math.random() * 2) + 1;
-    return {
-      selectedPlayer,
-      spinning: true,
-      spunBy: user.uid,
-      spunAt: Date.now(),
-      round,
-      phase: 'asking',
-      question: null,
-      answer: null
-    };
-  }, {applyLocally: false});
-
-  if (!result.committed) {
-    throw new Error("Önce bu turun sorusu ve cevabı tamamlanmalı.");
-  }
-  return result.snapshot.val().selectedPlayer;
+async function spinBottle(){
+ const user=await authReady;if(!currentRoomCode||!currentPlayerSlot)throw Error('Bir oyun odasında değilsin.');
+ const [playersSnap,infoSnap]=await Promise.all([get(ref(db,`${roomPath()}/players`)),get(ref(db,`${roomPath()}/info`))]);
+ const players=playersSnap.val()||{},info=infoSnap.val()||{},capacity=Number(info.capacity);
+ if(info.status!=='waiting')throw Error('Oda artık aktif değil.');
+ const slots=Array.from({length:capacity},(_,i)=>i+1);
+ if(!slots.every(s=>players[s]?.ready===true))throw Error('Herkes hazır olmadan tur başlatılamaz.');
+ const selected=slots[Math.floor(Math.random()*slots.length)],others=slots.filter(s=>s!==selected),answerer=others[Math.floor(Math.random()*others.length)];
+ const gameRef=ref(db,`${roomPath()}/game`);
+ const tx=await runTransaction(gameRef,old=>{
+  if(old&&old.phase!=='complete')return;
+  return{selectedPlayer:selected,answererPlayer:answerer,askerUid:players[selected].uid,answererUid:players[answerer].uid,spinning:true,spunBy:user.uid,spunAt:Date.now(),round:Number(old?.round||0)+1,phase:'asking',question:'',answer:''};
+ },{applyLocally:false});
+ if(!tx.committed)throw Error('Önce mevcut turun soru ve cevabı tamamlanmalı.');
 }
-
-async function sendQuestion(question) {
-  await authReady;
-  question = String(question || '').trim();
-  if (!question) throw new Error("Soru boş olamaz.");
-  if (question.length > 500) throw new Error("Soru en fazla 500 karakter olabilir.");
-
-  const gameRef = ref(db, `rooms/${currentRoomCode}/game`);
-  const result = await runTransaction(gameRef, game => {
-    if (!game || game.phase !== 'asking' ||
-        Number(game.selectedPlayer) !== Number(currentPlayerSlot)) return;
-    game.question = question;
-    game.phase = 'answering';
-    return game;
-  }, {applyLocally: false});
-
-  if (!result.committed) {
-    throw new Error("Bu turda soru gönderme sıran değil veya soru zaten gönderilmiş.");
-  }
+async function sendQuestion(value){
+ await authReady;const question=String(value||'').trim();if(!question)throw Error('Soru boş olamaz.');if(question.length>500)throw Error('Soru en fazla 500 karakter olabilir.');
+ const gRef=ref(db,`${roomPath()}/game`),tx=await runTransaction(gRef,g=>{if(!g||g.phase!=='asking'||g.askerUid!==auth.currentUser.uid||Number(g.selectedPlayer)!==Number(currentPlayerSlot))return;g.question=question;g.phase='answering';return g},{applyLocally:false});
+ if(!tx.committed)throw Error('Bu turda soru gönderme sırası sende değil.')
 }
-
-async function sendAnswer(answer) {
-  await authReady;
-  answer = String(answer || '').trim();
-  if (!answer) throw new Error("Cevap boş olamaz.");
-  if (answer.length > 500) throw new Error("Cevap en fazla 500 karakter olabilir.");
-
-  const gameRef = ref(db, `rooms/${currentRoomCode}/game`);
-  const result = await runTransaction(gameRef, game => {
-    if (!game || game.phase !== 'answering' ||
-        Number(game.selectedPlayer) === Number(currentPlayerSlot) ||
-        !game.question || game.answer) return;
-    game.answer = answer;
-    game.phase = 'complete';
-    return game;
-  }, {applyLocally: false});
-
-  if (!result.committed) {
-    throw new Error("Önce soru gönderilmeli ve cevap sırası sende olmalı.");
-  }
+async function sendAnswer(value){
+ await authReady;const answer=String(value||'').trim();if(!answer)throw Error('Cevap boş olamaz.');if(answer.length>500)throw Error('Cevap en fazla 500 karakter olabilir.');
+ const gRef=ref(db,`${roomPath()}/game`),tx=await runTransaction(gRef,g=>{if(!g||g.phase!=='answering'||g.answererUid!==auth.currentUser.uid||Number(g.answererPlayer)!==Number(currentPlayerSlot)||!g.question||g.answer)return;g.answer=answer;g.phase='complete';return g},{applyLocally:false});
+ if(!tx.committed)throw Error('Önce soru gönderilmeli ve cevap sırası sende olmalı.')
 }
-
-window.watchRoom = watchRoom;
-window.joinRoom = joinRoom;
-window.createRoom = createRoom;
-window.setPlayerReady = setPlayerReady;
-window.spinBottle = spinBottle;
-window.sendQuestion = sendQuestion;
-window.sendAnswer = sendAnswer;
-
-console.log("Dmi Cmi Firebase bağlantısı hazır!");
+window.createRoom=createRoom;window.joinRoom=joinRoom;window.setPlayerReady=setPlayerReady;window.leaveRoom=leaveRoom;window.watchRoom=watchRoom;window.spinBottle=spinBottle;window.sendQuestion=sendQuestion;window.sendAnswer=sendAnswer;
+console.log('Dmi Cmi v1.0 Firebase bağlantısı hazır.');
 </script>
 </body>
 </html>
